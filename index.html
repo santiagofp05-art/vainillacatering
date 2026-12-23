@@ -47,10 +47,17 @@
   <!-- Todo el CSS personalizado estrictamente dentro de <style> -->
   <style>
     html {
+      font-size: 16px;
       scroll-behavior: smooth;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background-color: #FAF8F3;
       color: #2E2620;
+    }
+
+    @media (min-width: 1024px) {
+      html {
+        font-size: 18px;
+      }
     }
 
     body {
@@ -67,7 +74,7 @@
 
     .hero-title {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(2.5rem, 5vw, 4.2rem);
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
       line-height: 1.08;
       letter-spacing: -0.02em;
     }
@@ -169,20 +176,20 @@
 
   <!-- ==================== ENCABEZADO FIJO ==================== -->
   <header class="sticky top-0 z-40 w-full bg-crema/95 backdrop-blur-md border-b border-bordeBeige">
-    <div class="w-[92%] max-w-[1400px] mx-auto">
-      <div class="flex items-center justify-between h-[84px]">
+    <div class="w-[94%] max-w-[1440px] mx-auto">
+      <div class="flex items-center justify-between h-[88px]">
         <!-- Logo -->
         <button type="button" onclick="navigateTo('inicio')" class="text-left focus:outline-none group" aria-label="Ir a Inicio - Vainilla Cocina & Catering">
-          <span class="block font-serif-title text-[26px] sm:text-[30px] tracking-[0.06em] text-marron leading-none group-hover:text-dorado transition-colors">
+          <span class="block font-serif-title text-2xl sm:text-3xl tracking-[0.06em] text-marron leading-none group-hover:text-dorado transition-colors">
             VAINILLA
           </span>
-          <span class="block text-xs sm:text-[13px] tracking-[0.08em] text-marronSuave mt-1">
+          <span class="block text-sm tracking-[0.08em] text-marronSuave mt-1">
             Cocina &amp; Catering
           </span>
         </button>
 
         <!-- Menú Desktop -->
-        <nav class="hidden lg:flex items-center gap-7 xl:gap-8 text-[15px]" aria-label="Navegación principal">
+        <nav class="hidden lg:flex items-center gap-6 xl:gap-8 text-base font-medium" aria-label="Navegación principal">
           <button type="button" class="nav-link active" data-page="inicio" onclick="navigateTo('inicio')">Inicio</button>
           <button type="button" class="nav-link" data-page="catering" onclick="navigateTo('catering')">Catering</button>
           <button type="button" class="nav-link" data-page="pasteleria" onclick="navigateTo('pasteleria')">Pastelería</button>
@@ -197,14 +204,14 @@
           <a href="https://www.instagram.com/vainillacakes.salta/" target="_blank" rel="noopener noreferrer"
              class="p-2 text-marronSuave hover:text-dorado transition-colors rounded-[8px]"
              aria-label="Instagram @vainillacakes.salta">
-            <svg width="20" height="20" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <svg width="22" height="22" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
               <rect x="2" y="2" width="20" height="20" rx="5"></rect>
               <circle cx="12" cy="12" r="4"></circle>
               <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
             </svg>
           </a>
           <button type="button" onclick="openWidget()"
-                  class="bg-dorado hover:bg-doradoHover text-white text-[15px] font-medium px-6 py-2.5 rounded-[8px] transition-all shadow-sm">
+                  class="bg-dorado hover:bg-doradoHover text-white text-base font-medium px-5 py-2.5 rounded-[8px] transition-all shadow-sm">
             Consultar Presupuesto
           </button>
         </div>
@@ -225,19 +232,19 @@
 
     <!-- Menú Mobile Desplegable -->
     <div id="mobile-menu" class="hidden lg:hidden bg-crema border-t border-bordeBeige shadow-tarjeta">
-      <div class="w-[92%] max-w-[1400px] mx-auto py-5 flex flex-col gap-3">
-        <button type="button" class="nav-link text-left py-2 text-[16px] w-fit active" data-page="inicio" onclick="navigateTo('inicio'); toggleMobileMenu(false);">Inicio</button>
-        <button type="button" class="nav-link text-left py-2 text-[16px] w-fit" data-page="catering" onclick="navigateTo('catering'); toggleMobileMenu(false);">Catering</button>
-        <button type="button" class="nav-link text-left py-2 text-[16px] w-fit" data-page="pasteleria" onclick="navigateTo('pasteleria'); toggleMobileMenu(false);">Pastelería</button>
-        <button type="button" class="nav-link text-left py-2 text-[16px] w-fit" data-page="eventos" onclick="navigateTo('eventos'); toggleMobileMenu(false);">Eventos</button>
-        <button type="button" class="nav-link text-left py-2 text-[16px] w-fit" data-page="galeria" onclick="navigateTo('galeria'); toggleMobileMenu(false);">Galería</button>
-        <button type="button" class="nav-link text-left py-2 text-[16px] w-fit" data-page="nosotros" onclick="navigateTo('nosotros'); toggleMobileMenu(false);">Nosotros</button>
-        <button type="button" class="nav-link text-left py-2 text-[16px] w-fit" data-page="contacto" onclick="navigateTo('contacto'); toggleMobileMenu(false);">Contacto</button>
+      <div class="w-[94%] max-w-[1440px] mx-auto py-5 flex flex-col gap-3">
+        <button type="button" class="nav-link text-left py-2 text-base w-fit active" data-page="inicio" onclick="navigateTo('inicio'); toggleMobileMenu(false);">Inicio</button>
+        <button type="button" class="nav-link text-left py-2 text-base w-fit" data-page="catering" onclick="navigateTo('catering'); toggleMobileMenu(false);">Catering</button>
+        <button type="button" class="nav-link text-left py-2 text-base w-fit" data-page="pasteleria" onclick="navigateTo('pasteleria'); toggleMobileMenu(false);">Pastelería</button>
+        <button type="button" class="nav-link text-left py-2 text-base w-fit" data-page="eventos" onclick="navigateTo('eventos'); toggleMobileMenu(false);">Eventos</button>
+        <button type="button" class="nav-link text-left py-2 text-base w-fit" data-page="galeria" onclick="navigateTo('galeria'); toggleMobileMenu(false);">Galería</button>
+        <button type="button" class="nav-link text-left py-2 text-base w-fit" data-page="nosotros" onclick="navigateTo('nosotros'); toggleMobileMenu(false);">Nosotros</button>
+        <button type="button" class="nav-link text-left py-2 text-base w-fit" data-page="contacto" onclick="navigateTo('contacto'); toggleMobileMenu(false);">Contacto</button>
 
         <div class="pt-4 mt-2 border-t border-bordeBeige flex items-center justify-between gap-4">
           <a href="https://www.instagram.com/vainillacakes.salta/" target="_blank" rel="noopener noreferrer"
-             class="flex items-center gap-2 text-[15px] text-marronSuave hover:text-dorado transition-colors">
-            <svg width="20" height="20" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+             class="flex items-center gap-2 text-base text-marronSuave hover:text-dorado transition-colors">
+            <svg width="22" height="22" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
               <rect x="2" y="2" width="20" height="20" rx="5"></rect>
               <circle cx="12" cy="12" r="4"></circle>
               <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
@@ -245,7 +252,7 @@
             <span>@vainillacakes.salta</span>
           </a>
           <button type="button" onclick="toggleMobileMenu(false); openWidget();"
-                  class="bg-dorado hover:bg-doradoHover text-white text-[15px] font-medium px-5 py-2.5 rounded-[8px] transition-all">
+                  class="bg-dorado hover:bg-doradoHover text-white text-base font-medium px-5 py-2.5 rounded-[8px] transition-all">
             Presupuesto
           </button>
         </div>
@@ -273,21 +280,21 @@
         <div class="absolute inset-0 bg-gradient-to-r from-[#2E2620]/95 via-[#2E2620]/70 to-[#2E2620]/25 pointer-events-none"></div>
 
         <!-- Contenido del Hero -->
-        <div class="relative z-10 w-[92%] max-w-[1400px] mx-auto py-20 sm:py-24">
+        <div class="relative z-10 w-[94%] max-w-[1440px] mx-auto py-20 sm:py-24">
           <div class="max-w-2xl">
             <h1 class="hero-title font-semibold text-white">
               Momentos inolvidables, sabores artesanales.
             </h1>
-            <p class="mt-6 text-lg sm:text-xl text-[#F5EDE1]/95 leading-relaxed max-w-xl">
+            <p class="mt-6 text-xl text-[#F5EDE1]/95 leading-relaxed max-w-xl">
               Catering, pastelería y cocina gourmet para eventos sociales y corporativos en Salta.
             </p>
             <div class="mt-9 flex flex-wrap gap-4">
               <button type="button" onclick="navigateTo('catering')"
-                      class="bg-terracota hover:bg-terracotaHover text-white text-[15px] sm:text-base font-medium px-7 py-3.5 rounded-[8px] transition-all shadow-md">
+                      class="bg-terracota hover:bg-terracotaHover text-white text-base font-medium px-7 py-3.5 rounded-[8px] transition-all shadow-md">
                 Ver Menú &amp; Propuestas
               </button>
               <button type="button" onclick="navigateTo('contacto')"
-                      class="border border-white/85 hover:bg-white/15 text-white text-[15px] sm:text-base font-medium px-7 py-3.5 rounded-[8px] transition-all backdrop-blur-sm">
+                      class="border border-white/85 hover:bg-white/15 text-white text-base font-medium px-7 py-3.5 rounded-[8px] transition-all backdrop-blur-sm">
                 Planificá tu Evento
               </button>
             </div>
@@ -314,8 +321,8 @@
       </div>
 
       <!-- Nuestros Servicios -->
-      <div class="w-[92%] max-w-[1400px] mx-auto py-16 sm:py-24">
-        <h2 class="font-serif-title text-3xl sm:text-[42px] text-center text-marron mb-12">
+      <div class="w-[94%] max-w-[1440px] mx-auto py-16 sm:py-24">
+        <h2 class="font-serif-title text-4xl md:text-5xl text-center text-marron mb-12">
           Nuestros Servicios
         </h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-8">
@@ -330,7 +337,7 @@
             </div>
             <div class="p-7 flex-1">
               <h3 class="font-serif-title text-2xl text-marron">Catering &amp; Finger Food</h3>
-              <p class="mt-2.5 text-[15px] text-marronSuave leading-relaxed">
+              <p class="mt-2.5 text-base text-marronSuave leading-relaxed">
                 Cócteles, recepciones y menúes para bodas, cumpleaños y eventos.
               </p>
             </div>
@@ -347,7 +354,7 @@
             </div>
             <div class="p-7 flex-1">
               <h3 class="font-serif-title text-2xl text-marron">Pastelería &amp; Mesas Dulces</h3>
-              <p class="mt-2.5 text-[15px] text-marronSuave leading-relaxed">
+              <p class="mt-2.5 text-base text-marronSuave leading-relaxed">
                 Tortas personalizadas, petit fours y repostería artesanal.
               </p>
             </div>
@@ -364,7 +371,7 @@
             </div>
             <div class="p-7 flex-1">
               <h3 class="font-serif-title text-2xl text-marron">Eventos Corporativos</h3>
-              <p class="mt-2.5 text-[15px] text-marronSuave leading-relaxed">
+              <p class="mt-2.5 text-base text-marronSuave leading-relaxed">
                 Desayunos de trabajo, coffee breaks y banquetes empresariales.
               </p>
             </div>
@@ -374,24 +381,24 @@
 
       <!-- La Experiencia Vainilla -->
       <div class="bg-beige border-y border-bordeBeige">
-        <div class="w-[92%] max-w-[1400px] mx-auto py-16 sm:py-24">
+        <div class="w-[94%] max-w-[1440px] mx-auto py-16 sm:py-24">
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
             <div class="photo-placeholder aspect-[4/3] w-full rounded-[10px] flex flex-col items-center justify-center p-8 text-center">
               <svg width="36" height="36" class="w-9 h-9 text-dorado mb-3" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h2l1.5-2h7L17 7h2a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
                 <circle cx="12" cy="13" r="3.5"></circle>
               </svg>
-              <span class="text-sm sm:text-base font-medium">[FOTO PENDIENTE: Detalle artesanal de preparación de torta o emplatado]</span>
+              <span class="text-sm font-medium">[FOTO PENDIENTE: Detalle artesanal de preparación de torta o emplatado]</span>
             </div>
             <div>
-              <h2 class="font-serif-title text-3xl sm:text-[40px] text-marron leading-tight">
+              <h2 class="font-serif-title text-4xl md:text-5xl text-marron leading-tight">
                 La Experiencia Vainilla
               </h2>
-              <p class="mt-5 text-base sm:text-lg text-marronSuave leading-relaxed">
+              <p class="mt-5 text-lg md:text-xl text-marronSuave leading-relaxed">
                 Cada encuentro empieza con una charla. Nos apasiona crear propuestas a medida para que tu celebración sea única.
               </p>
               <button type="button" onclick="openWidget()"
-                      class="mt-8 bg-dorado hover:bg-doradoHover text-white text-[15px] font-medium px-7 py-3 rounded-[8px] transition-all shadow-sm">
+                      class="mt-8 bg-dorado hover:bg-doradoHover text-white text-base font-medium px-7 py-3.5 rounded-[8px] transition-all shadow-sm">
                 Contanos tu idea
               </button>
             </div>
@@ -400,14 +407,14 @@
       </div>
 
       <!-- Cierre CTA -->
-      <div class="w-[92%] max-w-[1400px] mx-auto py-16 sm:py-20 text-center">
-        <h2 class="font-serif-title text-3xl sm:text-[38px] text-marron">
+      <div class="w-[94%] max-w-[1440px] mx-auto py-16 sm:py-20 text-center">
+        <h2 class="font-serif-title text-3xl sm:text-4xl text-marron">
           ¿Qué estás imaginando para tu evento? Hablemos de tu idea.
         </h2>
         <div class="mt-8 flex flex-wrap justify-center gap-4">
           <a href="https://wa.me/5493874799970?text=Hola%20Vainilla%20Cocina%20%26%20Catering!%20Quiero%20consultar%20por%20un%20evento%20en%20Salta."
              target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center gap-2.5 bg-whatsapp hover:bg-whatsappHover text-white text-[15px] sm:text-base font-medium px-7 py-3.5 rounded-[8px] transition-all shadow-sm">
+             class="inline-flex items-center gap-2.5 bg-whatsapp hover:bg-whatsappHover text-white text-base font-medium px-7 py-3.5 rounded-[8px] transition-all shadow-sm">
             <svg width="20" height="20" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.264 8.264 0 01-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.183 8.183 0 012.41 5.83c.02 4.54-3.68 8.23-8.22 8.23z"></path>
             </svg>
@@ -420,25 +427,25 @@
     <!-- ==================== 2. PÁGINA CATERING ==================== -->
     <section id="page-catering" class="page-view">
       <div class="page-header-bg border-b border-bordeBeige">
-        <div class="w-[92%] max-w-[1400px] mx-auto py-16 sm:py-20 text-center">
-          <h1 class="font-serif-title text-4xl sm:text-[48px] text-marron leading-tight">
+        <div class="w-[94%] max-w-[1440px] mx-auto py-16 sm:py-20 text-center">
+          <h1 class="font-serif-title text-4xl md:text-5xl text-marron leading-tight">
             Catering &amp; Propuestas para Eventos
           </h1>
-          <p class="mt-4 text-base sm:text-lg text-marronSuave max-w-2xl mx-auto leading-relaxed">
+          <p class="mt-4 text-lg md:text-xl text-marronSuave max-w-2xl mx-auto leading-relaxed">
             Cocina artesanal para celebrar en Salta. Menúes personalizados para eventos sociales, bodas y corporativos.
           </p>
         </div>
       </div>
 
-      <div class="w-[92%] max-w-[1400px] mx-auto py-14 sm:py-16">
+      <div class="w-[94%] max-w-[1440px] mx-auto py-14 sm:py-16">
         <!-- Filtros -->
         <div class="flex flex-wrap gap-3 justify-center sm:justify-start mb-10" id="catering-filters">
-          <button type="button" class="filter-btn active text-sm sm:text-[15px] px-5 py-2.5 rounded-[8px]" onclick="filterCatering('todos', this)">Todos</button>
-          <button type="button" class="filter-btn text-sm sm:text-[15px] px-5 py-2.5 rounded-[8px]" onclick="filterCatering('finger', this)">Finger Food &amp; Recepciones</button>
-          <button type="button" class="filter-btn text-sm sm:text-[15px] px-5 py-2.5 rounded-[8px]" onclick="filterCatering('platos', this)">Platos Principales</button>
-          <button type="button" class="filter-btn text-sm sm:text-[15px] px-5 py-2.5 rounded-[8px]" onclick="filterCatering('estaciones', this)">Estaciones Gourmet</button>
-          <button type="button" class="filter-btn text-sm sm:text-[15px] px-5 py-2.5 rounded-[8px]" onclick="filterCatering('dulces', this)">Mesas Dulces</button>
-          <button type="button" class="filter-btn text-sm sm:text-[15px] px-5 py-2.5 rounded-[8px]" onclick="filterCatering('bebidas', this)">Bebidas &amp; Barras</button>
+          <button type="button" class="filter-btn active text-base px-5 py-2.5 font-medium rounded-[8px]" onclick="filterCatering('todos', this)">Todos</button>
+          <button type="button" class="filter-btn text-base px-5 py-2.5 font-medium rounded-[8px]" onclick="filterCatering('finger', this)">Finger Food &amp; Recepciones</button>
+          <button type="button" class="filter-btn text-base px-5 py-2.5 font-medium rounded-[8px]" onclick="filterCatering('platos', this)">Platos Principales</button>
+          <button type="button" class="filter-btn text-base px-5 py-2.5 font-medium rounded-[8px]" onclick="filterCatering('estaciones', this)">Estaciones Gourmet</button>
+          <button type="button" class="filter-btn text-base px-5 py-2.5 font-medium rounded-[8px]" onclick="filterCatering('dulces', this)">Mesas Dulces</button>
+          <button type="button" class="filter-btn text-base px-5 py-2.5 font-medium rounded-[8px]" onclick="filterCatering('bebidas', this)">Bebidas &amp; Barras</button>
         </div>
 
         <!-- Grilla Catering -->
@@ -449,25 +456,25 @@
     <!-- ==================== 3. PÁGINA PASTELERÍA ==================== -->
     <section id="page-pasteleria" class="page-view">
       <div class="page-header-bg border-b border-bordeBeige">
-        <div class="w-[92%] max-w-[1400px] mx-auto py-16 sm:py-20 text-center">
-          <h1 class="font-serif-title text-4xl sm:text-[48px] text-marron leading-tight">
+        <div class="w-[94%] max-w-[1440px] mx-auto py-16 sm:py-20 text-center">
+          <h1 class="font-serif-title text-4xl md:text-5xl text-marron leading-tight">
             Pastelería &amp; Tortas de Celebración
           </h1>
-          <p class="mt-4 text-base sm:text-lg text-marronSuave max-w-2xl mx-auto leading-relaxed">
+          <p class="mt-4 text-lg md:text-xl text-marronSuave max-w-2xl mx-auto leading-relaxed">
             Repostería artesanal, tartas clásicas y tortas a medida para endulzar cada momento en Salta.
           </p>
         </div>
       </div>
 
-      <div class="w-[92%] max-w-[1400px] mx-auto py-14 sm:py-16">
+      <div class="w-[94%] max-w-[1440px] mx-auto py-14 sm:py-16">
         <!-- Filtros -->
         <div class="flex flex-wrap gap-3 justify-center sm:justify-start mb-10" id="pasteleria-filters">
-          <button type="button" class="filter-btn active text-sm sm:text-[15px] px-5 py-2.5 rounded-[8px]" onclick="filterPasteleria('todas', this)">Todas las Tortas</button>
-          <button type="button" class="filter-btn text-sm sm:text-[15px] px-5 py-2.5 rounded-[8px]" onclick="filterPasteleria('bodas', this)">Tortas de Bodas</button>
-          <button type="button" class="filter-btn text-sm sm:text-[15px] px-5 py-2.5 rounded-[8px]" onclick="filterPasteleria('cumpleanos', this)">Cumpleaños &amp; Festejos</button>
-          <button type="button" class="filter-btn text-sm sm:text-[15px] px-5 py-2.5 rounded-[8px]" onclick="filterPasteleria('clasica', this)">Pastelería Clásica</button>
-          <button type="button" class="filter-btn text-sm sm:text-[15px] px-5 py-2.5 rounded-[8px]" onclick="filterPasteleria('box', this)">Box de Degustación</button>
-          <button type="button" class="filter-btn text-sm sm:text-[15px] px-5 py-2.5 rounded-[8px]" onclick="filterPasteleria('dulces', this)">Mesas Dulces</button>
+          <button type="button" class="filter-btn active text-base px-5 py-2.5 font-medium rounded-[8px]" onclick="filterPasteleria('todas', this)">Todas las Tortas</button>
+          <button type="button" class="filter-btn text-base px-5 py-2.5 font-medium rounded-[8px]" onclick="filterPasteleria('bodas', this)">Tortas de Bodas</button>
+          <button type="button" class="filter-btn text-base px-5 py-2.5 font-medium rounded-[8px]" onclick="filterPasteleria('cumpleanos', this)">Cumpleaños &amp; Festejos</button>
+          <button type="button" class="filter-btn text-base px-5 py-2.5 font-medium rounded-[8px]" onclick="filterPasteleria('clasica', this)">Pastelería Clásica</button>
+          <button type="button" class="filter-btn text-base px-5 py-2.5 font-medium rounded-[8px]" onclick="filterPasteleria('box', this)">Box de Degustación</button>
+          <button type="button" class="filter-btn text-base px-5 py-2.5 font-medium rounded-[8px]" onclick="filterPasteleria('dulces', this)">Mesas Dulces</button>
         </div>
 
         <!-- Grilla Pastelería -->
@@ -475,23 +482,23 @@
 
         <!-- Bloque Final Pastelería -->
         <div class="mt-14 bg-beige border border-bordeBeige rounded-[10px] p-8 sm:p-12 text-center shadow-suave">
-          <h2 class="font-serif-title text-3xl sm:text-[36px] text-marron">
+          <h2 class="font-serif-title text-3xl md:text-4xl text-marron">
             ¿Buscás una torta personalizada?
           </h2>
-          <p class="mt-3 text-base sm:text-lg text-marronSuave max-w-2xl mx-auto">
+          <p class="mt-3 text-lg text-marronSuave max-w-2xl mx-auto">
             Hacemos diseños únicos según tu festejo. Consultanos con anticipación para asegurar disponibilidad.
           </p>
           <div class="mt-7 flex flex-wrap justify-center gap-4">
             <a href="https://wa.me/5493874799970?text=Hola%20Vainilla!%20Quiero%20encargar%20una%20torta%20personalizada%20en%20Salta."
                target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center gap-2 bg-whatsapp hover:bg-whatsappHover text-white text-[15px] font-medium px-6 py-3 rounded-[8px] transition-all shadow-sm">
+               class="inline-flex items-center gap-2 bg-whatsapp hover:bg-whatsappHover text-white text-base font-medium px-6 py-3 rounded-[8px] transition-all shadow-sm">
               <svg width="18" height="18" class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.264 8.264 0 01-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.183 8.183 0 012.41 5.83c.02 4.54-3.68 8.23-8.22 8.23z"></path>
               </svg>
               <span>Encargar por WhatsApp</span>
             </a>
             <button type="button" onclick="openFlavorsModal()"
-                    class="border border-dorado text-marron hover:bg-dorado hover:text-white text-[15px] font-medium px-6 py-3 rounded-[8px] transition-all">
+                    class="border border-dorado text-marron hover:bg-dorado hover:text-white text-base font-medium px-6 py-3 rounded-[8px] transition-all">
               Ver Sabores y Rellenos
             </button>
           </div>
@@ -502,40 +509,40 @@
     <!-- ==================== 4. PÁGINA EVENTOS ==================== -->
     <section id="page-eventos" class="page-view">
       <div class="page-header-bg border-b border-bordeBeige">
-        <div class="w-[92%] max-w-[1400px] mx-auto py-16 sm:py-20 text-center">
-          <h1 class="font-serif-title text-4xl sm:text-[48px] text-marron leading-tight">
+        <div class="w-[94%] max-w-[1440px] mx-auto py-16 sm:py-20 text-center">
+          <h1 class="font-serif-title text-4xl md:text-5xl text-marron leading-tight">
             Eventos a Medida
           </h1>
-          <p class="mt-4 text-base sm:text-lg text-marronSuave max-w-2xl mx-auto">
+          <p class="mt-4 text-lg md:text-xl text-marronSuave max-w-2xl mx-auto">
             Acompañamos cada celebración en Salta con propuestas personalizadas de gastronomía y pastelería.
           </p>
         </div>
       </div>
 
-      <div class="w-[92%] max-w-[1400px] mx-auto py-14 sm:py-20">
+      <div class="w-[94%] max-w-[1440px] mx-auto py-14 sm:py-20">
         <!-- Tipos de eventos -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-7">
           <div class="bg-white rounded-[10px] border border-bordeBeige p-7 shadow-suave">
             <h3 class="font-serif-title text-2xl text-marron">Bodas</h3>
-            <p class="mt-2.5 text-[15px] text-marronSuave leading-relaxed">
+            <p class="mt-2.5 text-base text-marronSuave leading-relaxed">
               Recepciones, menúes formales, mesas dulces y tortas de bodas pensadas para una noche única.
             </p>
           </div>
           <div class="bg-white rounded-[10px] border border-bordeBeige p-7 shadow-suave">
             <h3 class="font-serif-title text-2xl text-marron">Cumpleaños</h3>
-            <p class="mt-2.5 text-[15px] text-marronSuave leading-relaxed">
+            <p class="mt-2.5 text-base text-marronSuave leading-relaxed">
               Finger food, estaciones temáticas y tortas personalizadas para festejar cada etapa.
             </p>
           </div>
           <div class="bg-white rounded-[10px] border border-bordeBeige p-7 shadow-suave">
             <h3 class="font-serif-title text-2xl text-marron">Sociales</h3>
-            <p class="mt-2.5 text-[15px] text-marronSuave leading-relaxed">
+            <p class="mt-2.5 text-base text-marronSuave leading-relaxed">
               Bautismos, comuniones, aniversarios y reuniones familiares con calidez artesanal.
             </p>
           </div>
           <div class="bg-white rounded-[10px] border border-bordeBeige p-7 shadow-suave">
             <h3 class="font-serif-title text-2xl text-marron">Corporativos</h3>
-            <p class="mt-2.5 text-[15px] text-marronSuave leading-relaxed">
+            <p class="mt-2.5 text-base text-marronSuave leading-relaxed">
               Desayunos de trabajo, coffee breaks, lanzamientos y banquetes empresariales.
             </p>
           </div>
@@ -543,29 +550,29 @@
 
         <!-- 4 Pasos de trabajo -->
         <div class="mt-16 bg-beige border border-bordeBeige rounded-[10px] p-8 sm:p-12">
-          <h2 class="font-serif-title text-3xl sm:text-[38px] text-center text-marron mb-10">
+          <h2 class="font-serif-title text-3xl md:text-4xl text-center text-marron mb-10">
             Cómo Trabajamos
           </h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             <div class="text-center">
               <div class="w-12 h-12 mx-auto rounded-full bg-dorado text-white font-serif-title text-xl flex items-center justify-center shadow-sm">1</div>
-              <h3 class="mt-4 font-serif-title text-xl text-marron">Charla</h3>
-              <p class="mt-2 text-[15px] text-marronSuave">Escuchamos tu idea, tipo de evento, fecha estimada y cantidad de invitados.</p>
+              <h3 class="mt-4 font-serif-title text-2xl text-marron">Charla</h3>
+              <p class="mt-2 text-base text-marronSuave">Escuchamos tu idea, tipo de evento, fecha estimada y cantidad de invitados.</p>
             </div>
             <div class="text-center">
               <div class="w-12 h-12 mx-auto rounded-full bg-dorado text-white font-serif-title text-xl flex items-center justify-center shadow-sm">2</div>
-              <h3 class="mt-4 font-serif-title text-xl text-marron">Propuesta</h3>
-              <p class="mt-2 text-[15px] text-marronSuave">Armamos un menú y presupuesto a medida según tus gustos y necesidades.</p>
+              <h3 class="mt-4 font-serif-title text-2xl text-marron">Propuesta</h3>
+              <p class="mt-2 text-base text-marronSuave">Armamos un menú y presupuesto a medida según tus gustos y necesidades.</p>
             </div>
             <div class="text-center">
               <div class="w-12 h-12 mx-auto rounded-full bg-dorado text-white font-serif-title text-xl flex items-center justify-center shadow-sm">3</div>
-              <h3 class="mt-4 font-serif-title text-xl text-marron">Confirmación</h3>
-              <p class="mt-2 text-[15px] text-marronSuave">Reservamos tu fecha y coordinamos cada detalle de presentación y logística.</p>
+              <h3 class="mt-4 font-serif-title text-2xl text-marron">Confirmación</h3>
+              <p class="mt-2 text-base text-marronSuave">Reservamos tu fecha y coordinamos cada detalle de presentación y logística.</p>
             </div>
             <div class="text-center">
               <div class="w-12 h-12 mx-auto rounded-full bg-dorado text-white font-serif-title text-xl flex items-center justify-center shadow-sm">4</div>
-              <h3 class="mt-4 font-serif-title text-xl text-marron">Evento</h3>
-              <p class="mt-2 text-[15px] text-marronSuave">Nos encargamos de todo para que vos y tus invitados solo disfruten.</p>
+              <h3 class="mt-4 font-serif-title text-2xl text-marron">Evento</h3>
+              <p class="mt-2 text-base text-marronSuave">Nos encargamos de todo para que vos y tus invitados solo disfruten.</p>
             </div>
           </div>
         </div>
@@ -575,22 +582,22 @@
     <!-- ==================== 5. PÁGINA GALERÍA ==================== -->
     <section id="page-galeria" class="page-view">
       <div class="page-header-bg border-b border-bordeBeige">
-        <div class="w-[92%] max-w-[1400px] mx-auto py-16 sm:py-20 text-center">
-          <h1 class="font-serif-title text-4xl sm:text-[48px] text-marron leading-tight">
+        <div class="w-[94%] max-w-[1440px] mx-auto py-16 sm:py-20 text-center">
+          <h1 class="font-serif-title text-4xl md:text-5xl text-marron leading-tight">
             Galería
           </h1>
-          <p class="mt-4 text-base sm:text-lg text-marronSuave max-w-2xl mx-auto">
+          <p class="mt-4 text-lg md:text-xl text-marronSuave max-w-2xl mx-auto">
             Mirá un adelanto de nuestros eventos, mesas dulces y propuestas de catering en Salta.
           </p>
         </div>
       </div>
 
-      <div class="w-[92%] max-w-[1400px] mx-auto py-14 sm:py-16">
+      <div class="w-[94%] max-w-[1440px] mx-auto py-14 sm:py-16">
         <div class="flex flex-wrap gap-3 justify-center mb-10" id="galeria-filters">
-          <button type="button" class="filter-btn active text-sm sm:text-[15px] px-5 py-2.5 rounded-[8px]" onclick="filterGaleria('todas', this)">Todas</button>
-          <button type="button" class="filter-btn text-sm sm:text-[15px] px-5 py-2.5 rounded-[8px]" onclick="filterGaleria('catering', this)">Catering</button>
-          <button type="button" class="filter-btn text-sm sm:text-[15px] px-5 py-2.5 rounded-[8px]" onclick="filterGaleria('pasteleria', this)">Pastelería</button>
-          <button type="button" class="filter-btn text-sm sm:text-[15px] px-5 py-2.5 rounded-[8px]" onclick="filterGaleria('eventos', this)">Eventos</button>
+          <button type="button" class="filter-btn active text-base px-5 py-2.5 font-medium rounded-[8px]" onclick="filterGaleria('todas', this)">Todas</button>
+          <button type="button" class="filter-btn text-base px-5 py-2.5 font-medium rounded-[8px]" onclick="filterGaleria('catering', this)">Catering</button>
+          <button type="button" class="filter-btn text-base px-5 py-2.5 font-medium rounded-[8px]" onclick="filterGaleria('pasteleria', this)">Pastelería</button>
+          <button type="button" class="filter-btn text-base px-5 py-2.5 font-medium rounded-[8px]" onclick="filterGaleria('eventos', this)">Eventos</button>
         </div>
 
         <div id="galeria-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
@@ -600,32 +607,32 @@
     <!-- ==================== 6. PÁGINA NOSOTROS ==================== -->
     <section id="page-nosotros" class="page-view">
       <div class="page-header-bg border-b border-bordeBeige">
-        <div class="w-[92%] max-w-[1400px] mx-auto py-16 sm:py-20 text-center">
-          <h1 class="font-serif-title text-4xl sm:text-[48px] text-marron leading-tight">
+        <div class="w-[94%] max-w-[1440px] mx-auto py-16 sm:py-20 text-center">
+          <h1 class="font-serif-title text-4xl md:text-5xl text-marron leading-tight">
             Nosotros
           </h1>
-          <p class="mt-4 text-base sm:text-lg text-marronSuave max-w-2xl mx-auto">
+          <p class="mt-4 text-lg md:text-xl text-marronSuave max-w-2xl mx-auto">
             Pasión por la cocina artesanal, la pastelería y los detalles que hacen inolvidable cada encuentro.
           </p>
         </div>
       </div>
 
-      <div class="w-[92%] max-w-[1400px] mx-auto py-14 sm:py-20">
+      <div class="w-[94%] max-w-[1440px] mx-auto py-14 sm:py-20">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
           <div class="photo-placeholder aspect-[4/3] w-full rounded-[10px] flex flex-col items-center justify-center p-8 text-center">
             <svg width="36" height="36" class="w-9 h-9 text-dorado mb-3" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h2l1.5-2h7L17 7h2a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
               <circle cx="12" cy="13" r="3.5"></circle>
             </svg>
-            <span class="text-sm sm:text-base font-medium">[FOTO PENDIENTE: Foto del equipo de Vainilla Cocina &amp; Catering]</span>
+            <span class="text-sm font-medium">[FOTO PENDIENTE: Foto del equipo de Vainilla Cocina &amp; Catering]</span>
           </div>
           <div class="space-y-5">
-            <h2 class="font-serif-title text-3xl sm:text-[38px] text-marron">Nuestra Historia</h2>
-            <p class="text-[15px] sm:text-base text-marronSuave leading-relaxed">
+            <h2 class="font-serif-title text-3xl md:text-4xl text-marron">Nuestra Historia</h2>
+            <p class="text-base text-marronSuave leading-relaxed">
               [COMPLETAR: Historia de Vainilla Cocina &amp; Catering, cómo nació el emprendimiento en Salta y qué inspira cada propuesta.]
             </p>
             <h3 class="font-serif-title text-2xl text-marron pt-2">Forma de Trabajo</h3>
-            <p class="text-[15px] sm:text-base text-marronSuave leading-relaxed">
+            <p class="text-base text-marronSuave leading-relaxed">
               [COMPLETAR: Filosofía de elaboración artesanal, atención personalizada y compromiso con cada evento social o corporativo.]
             </p>
           </div>
@@ -636,17 +643,17 @@
     <!-- ==================== 7. PÁGINA CONTACTO ==================== -->
     <section id="page-contacto" class="page-view">
       <div class="page-header-bg border-b border-bordeBeige">
-        <div class="w-[92%] max-w-[1400px] mx-auto py-16 sm:py-20 text-center">
-          <h1 class="font-serif-title text-4xl sm:text-[48px] text-marron leading-tight">
+        <div class="w-[94%] max-w-[1440px] mx-auto py-16 sm:py-20 text-center">
+          <h1 class="font-serif-title text-4xl md:text-5xl text-marron leading-tight">
             Contacto
           </h1>
-          <p class="mt-4 text-base sm:text-lg text-marronSuave max-w-2xl mx-auto">
+          <p class="mt-4 text-lg md:text-xl text-marronSuave max-w-2xl mx-auto">
             Contanos sobre tu próximo evento y te preparamos una propuesta a medida por WhatsApp.
           </p>
         </div>
       </div>
 
-      <div class="w-[92%] max-w-[1400px] mx-auto py-14 sm:py-20">
+      <div class="w-[94%] max-w-[1440px] mx-auto py-14 sm:py-20">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14">
           <!-- Formulario de Consulta -->
           <div class="bg-white rounded-[10px] border border-bordeBeige p-8 sm:p-10 shadow-suave">
@@ -725,9 +732,9 @@
 
   <!-- ==================== PIE DE PÁGINA ==================== -->
   <footer class="bg-beige border-t border-bordeBeige mt-8">
-    <div class="w-[92%] max-w-[1400px] mx-auto py-10 text-center">
+    <div class="w-[94%] max-w-[1440px] mx-auto py-10 text-center">
       <p class="font-serif-title text-2xl text-marron">Vainilla Cocina &amp; Catering</p>
-      <p class="mt-2.5 text-[15px] text-marronSuave flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+      <p class="mt-2.5 text-base text-marronSuave flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
         <span>Salta, Argentina</span>
         <span class="hidden sm:inline">|</span>
         <a href="https://www.instagram.com/vainillacakes.salta/" target="_blank" rel="noopener noreferrer" class="hover:text-dorado transition-colors">
@@ -1000,14 +1007,14 @@
               ${cameraIconSvg()}
               <span class="text-sm font-medium leading-relaxed">${item.photo}</span>
               <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${waMsg}" target="_blank" rel="noopener noreferrer"
-                 class="absolute top-3.5 right-3.5 bg-white/95 hover:bg-dorado hover:text-white text-marron text-xs font-medium px-3.5 py-1.5 rounded-full border border-bordeBeige shadow-sm transition-all">
+                 class="absolute top-3.5 right-3.5 bg-white/95 hover:bg-dorado hover:text-white text-marron text-sm font-medium px-4 py-2 rounded-full border border-bordeBeige shadow-sm transition-all">
                 ${item.cta}
               </a>
             </div>
             <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
                 <h3 class="font-serif-title text-2xl text-marron">${item.title}</h3>
-                <p class="mt-2 text-[15px] text-marronSuave leading-relaxed">${item.desc}</p>
+                <p class="mt-2 text-base text-marronSuave leading-relaxed">${item.desc}</p>
               </div>
             </div>
           </article>
@@ -1033,14 +1040,14 @@
               ${cameraIconSvg()}
               <span class="text-sm font-medium leading-relaxed">${item.photo}</span>
               <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${waMsg}" target="_blank" rel="noopener noreferrer"
-                 class="absolute top-3.5 right-3.5 bg-white/95 hover:bg-dorado hover:text-white text-marron text-xs font-medium px-3.5 py-1.5 rounded-full border border-bordeBeige shadow-sm transition-all">
+                 class="absolute top-3.5 right-3.5 bg-white/95 hover:bg-dorado hover:text-white text-marron text-sm font-medium px-4 py-2 rounded-full border border-bordeBeige shadow-sm transition-all">
                 Consultar opciones
               </a>
             </div>
             <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
                 <h3 class="font-serif-title text-2xl text-marron">${item.title}</h3>
-                <p class="mt-2 text-[15px] text-marronSuave leading-relaxed">${item.desc}</p>
+                <p class="mt-2 text-base text-marronSuave leading-relaxed">${item.desc}</p>
               </div>
             </div>
           </article>
